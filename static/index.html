@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVENGERS 辦公室</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>AVENGERS <span>辦公室</span></h1>
+    <div class="subtitle">AVENGERS COMPOUND</div>
+    <div id="clock">☀️ Day 1 · 00:00</div>
+    <div class="counters">
+      排隊<b id="cQ">0</b>　執行中<b id="cR">0</b>　待確認<b id="cV">0</b>
+      <span id="liveWrap">　📡 直播<b id="cL">0</b></span>
+    </div>
+    <div id="engineBadge">引擎檢查中…</div>
+  </header>
+
+  <main>
+    <div id="mapWrap">
+      <canvas id="map" width="720" height="560"></canvas>
+    </div>
+    <aside>
+      <section id="board">
+        <div class="paneTitle">📌 任務認領區 <small>APPROVAL BOARD — 按「完成」才會結案</small></div>
+        <div id="cards"></div>
+        <div id="doneBar"></div>
+      </section>
+      <section id="chatPane">
+        <div class="paneTitle">💬 辦公室頻道</div>
+        <div id="tabs"></div>
+        <div id="msgs"></div>
+        <div id="inputRow">
+          <input id="chatInput" placeholder="以 👑 老闆身份喺公頻發言…" autocomplete="off">
+          <button id="btnChat">傾偈</button>
+          <button id="btnTask" class="primary">派工</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div id="modalMask">
+  <div id="modal">
+    <h2>📋 派工開卡</h2>
+    <label>邊個做？</label>
+    <select id="taskAgent"><option value="auto">🎲 組長話事（自動分配）</option></select>
+    <label>任務描述（想清楚啲，agent 先做得好）</label>
+    <textarea id="taskDesc" placeholder="例：幫我寫一篇 300 字關於秋天的散文，語氣輕鬆。"></textarea>
+    <label>附件檔案路徑（可留空，例：C:\Users\staff\Downloads\data.xlsx）</label>
+    <input id="taskFile" placeholder="C:\...">
+    <label>項目資料夾（可留空。指定網站 repo／Obsidian vault，agent 會直接入去做嘢）</label>
+    <input id="taskDir" placeholder="C:\...網站 repo 或 vault 路徑">
+    <div id="modalErr"></div>
+    <div class="btns">
+      <button id="btnCancel">取消</button>
+      <button id="btnSubmit" class="primary">開卡 →</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+state.json
+state.json.tmp
+workspace/
+_backup/
+.claude/
+*.log
+.env
+.env.*
+!.env.example
